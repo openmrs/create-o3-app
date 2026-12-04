@@ -83,6 +83,17 @@ describe('package.json template integration', () => {
     }
   );
 
+  it.each(scaffoldVariants)(
+    'keeps react-is out of the peers for $buildTool, monorepo=$isMonorepo',
+    async (projectConfig) => {
+      const packageJson = await renderPackageJson(projectConfig);
+
+      // The shared build configs share every peer as a singleton. Carbon only needs react-is installed.
+      expect(packageJson.peerDependencies['react-is']).toBeUndefined();
+      expect(packageJson.devDependencies['react-is']).toBe('^18.3.1');
+    }
+  );
+
   it('keeps husky hooks for standalone modules but omits them from monorepo packages', async () => {
     const standalone = await renderPackageJson(baseProjectConfig);
     expect(standalone.scripts.postinstall).toBe('husky install');

@@ -257,7 +257,6 @@ If you see warnings about missing peers, add the missing dependencies and align 
     "dayjs": "1.x",
     "i18next": "21.x",
     "react-i18next": "11.x",
-    "react-is": "18.x",
     "sass": "1.x",
     "single-spa": "6.x",
     "swr": "2.x"

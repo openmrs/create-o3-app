@@ -56,7 +56,6 @@
     "react": "18.x",
     "react-dom": "18.x",
     "react-i18next": "16.x",
-    "react-is": "18.x",
     "react-router-dom": "6.x",
     "rxjs": "6.x",
     "sass": "1.x",
