@@ -84,13 +84,13 @@ describe('package.json template integration', () => {
   );
 
   it.each(scaffoldVariants)(
-    'keeps react-is out of the peers for $buildTool, monorepo=$isMonorepo',
+    'leaves react-is out for $buildTool, monorepo=$isMonorepo',
     async (projectConfig) => {
       const packageJson = await renderPackageJson(projectConfig);
 
-      // The shared build configs share every peer as a singleton. Carbon only needs react-is installed.
+      // The shared build configs share every peer as a singleton, and Carbon 1.121.0 and later don't import react-is.
       expect(packageJson.peerDependencies['react-is']).toBeUndefined();
-      expect(packageJson.devDependencies['react-is']).toBe('^18.3.1');
+      expect(packageJson.devDependencies['react-is']).toBeUndefined();
     }
   );
 
