@@ -4,7 +4,7 @@
   "description": "CLI tool to scaffold OpenMRS 3 frontend modules",
   "type": "module",
   "bin": {
-    "create-o3-app": "./dist/index.js"
+    "create-o3-app": "dist/index.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -43,7 +43,7 @@
   "license": "MPL-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/openmrs/create-o3-app.git"
+    "url": "git+https://github.com/openmrs/create-o3-app.git"
   },
   "bugs": {
     "url": "https://github.com/openmrs/create-o3-app/issues"
